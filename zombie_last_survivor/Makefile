@@ -58,9 +58,9 @@ iso: $(TARGET).prx
 	@truncate -s 96 $(ISO_DIR)/UMD_DATA.BIN
 	@echo "[ISO] Membangun $(ISO_OUT)..."
 	@if command -v mkisofs >/dev/null 2>&1; then \
-		mkisofs -iso-level 4 -xa -A "PSP GAME" -V "$(DISC_ID)" -sysid "PSP GAME" -volset "$(DISC_ID)" -p "PSPSDK" -publisher "ZOMBIE LAST SURVIVOR" -o $(ISO_OUT) $(ISO_DIR); \
+		mkisofs -iso-level 4 -A "PSP GAME" -V "$(DISC_ID)" -sysid "PSP GAME" -volset "$(DISC_ID)" -p "PSPSDK" -publisher "ZOMBIE LAST SURVIVOR" -o $(ISO_OUT) $(ISO_DIR); \
 	elif command -v genisoimage >/dev/null 2>&1; then \
-		genisoimage -iso-level 4 -xa -A "PSP GAME" -V "$(DISC_ID)" -sysid "PSP GAME" -volset "$(DISC_ID)" -p "PSPSDK" -publisher "ZOMBIE LAST SURVIVOR" -o $(ISO_OUT) $(ISO_DIR); \
+		genisoimage -iso-level 4 -A "PSP GAME" -V "$(DISC_ID)" -sysid "PSP GAME" -volset "$(DISC_ID)" -p "PSPSDK" -publisher "ZOMBIE LAST SURVIVOR" -o $(ISO_OUT) $(ISO_DIR); \
 	elif command -v xorriso >/dev/null 2>&1; then \
 		xorriso -as mkisofs -iso-level 4 -A "PSP GAME" -V "$(DISC_ID)" -sysid "PSP GAME" -o $(ISO_OUT) $(ISO_DIR); \
 	else \
