@@ -45,7 +45,7 @@ jobs:
         run: |
           test -s EBOOT.PBP
           test -s build/zombie_last_survivor.iso
-          python3 -c "
+          "
           data = open('EBOOT.PBP', 'rb').read(4)
           assert data == b'\x00PBP', f'Invalid PBP magic: {data!r}'
           print('EBOOT.PBP valid, size =', len(open('EBOOT.PBP', 'rb').read()), 'bytes')
