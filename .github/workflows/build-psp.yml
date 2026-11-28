@@ -1,0 +1,62 @@
+name: Build ZOMBIE LAST SURVIVOR (PSP EBOOT.PBP & ISO)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-psp:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ISO packaging tools
+        run: |
+          if command -v apt-get >/dev/null 2>&1; then
+            apt-get update && apt-get install -y genisoimage
+          elif command -v apk >/dev/null 2>&1; then
+            apk add --no-cache xorriso
+          fi
+
+      - name: Verify PSPSDK toolchain
+        run: |
+          psp-g++ --version
+          psp-config --pspsdk-path
+
+      - name: Compile EBOOT.PBP and PRX
+        working-directory: zombie_last_survivor
+        run: |
+          make clean
+          make -j4
+
+      - name: Build PSP ISO
+        working-directory: zombie_last_survivor
+        run: |
+          make iso
+
+      - name: Validate EBOOT.PBP and ISO output
+        working-directory: zombie_last_survivor
+        run: |
+          test -s EBOOT.PBP
+          test -s build/zombie_last_survivor.iso
+          python3 -c "
+          data = open('EBOOT.PBP', 'rb').read(4)
+          assert data == b'\x00PBP', f'Invalid PBP magic: {data!r}'
+          print('EBOOT.PBP valid, size =', len(open('EBOOT.PBP', 'rb').read()), 'bytes')
+          "
+          ls -lh EBOOT.PBP zombie_last_survivor.prx build/zombie_last_survivor.iso
+
+      - name: Upload EBOOT.PBP and ISO artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zombie-last-survivor-psp
+          path: |
+            zombie_last_survivor/EBOOT.PBP
+            zombie_last_survivor/build/zombie_last_survivor.iso
+          retention-days: 30

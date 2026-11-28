@@ -1,0 +1,6 @@
+{
+  "name": "ZOMBIE: LAST SURVIVOR",
+  "description": "3D First-Person Open World Zombie Survival foundation for Sony PSP (C++ / PSPSDK).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
